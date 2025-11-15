@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claro Colombia</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- ESTILOS GENERALES --- */
+      :root {
+        --chat--color--primary: #6c12fc;
+        --chat--color--primary-shade-50: #f56505;
+        --chat--color--primary--shade-100: #04f841;
+        --chat--color--secondary: #20b69e;
+        --chat--color-secondary-shade-50: #1ca08a;
+        --chat--color-white: #ffffff;
+        --chat--color-light: #f2f4f8;
+        --chat--color-light-shade-50: #e6e9f1;
+        --chat--color-light-shade-100: #c2c5cc;
+        --chat--color-medium: #d2d4d9;
+        --chat--color-dark: #101330;
+        --chat--color-disabled: #777980;
+        --chat--color-typing: #404040;
+
+        --chat--spacing: 1rem;
+        --chat--border-radius: 0.25rem;
+        --chat--transition-duration: 0.15s;
+
+        --chat--window--width: 400px;
+        --chat--window--height: 600px;
+
+        --chat--header-height: auto;
+        --chat--header--padding: var(--chat--spacing);
+        --chat--header--background: var(--chat--color-dark);
+        --chat--header--color: var(--chat--color-light);
+        --chat--header--border-top: none;
+        --chat--header--border-bottom: none;
+        --chat--header--border-bottom: none;
+        --chat--header--border-bottom: none;
+        --chat--heading--font-size: 2em;
+        --chat--header--color: var(--chat--color-light);
+        --chat--subtitle--font-size: inherit;
+        --chat--subtitle--line-height: 1.8;
+
+        --chat--textarea--height: 50px;
+
+        --chat--message--font-size: 1rem;
+        --chat--message--padding: var(--chat--spacing);
+        --chat--message--border-radius: var(--chat--border-radius);
+        --chat--message-line-height: 1.8;
+        --chat--message--bot--background: var(--chat--color-white);
+        --chat--message--bot--color: var(--chat--color-dark);
+        --chat--message--bot--border: none;
+        --chat--message--user--background: var(--chat--color--secondary);
+        --chat--message--user--color: var(--chat--color-white);
+        --chat--message--user--border: none;
+        --chat--message--pre--background: rgba(0, 0, 0, 0.05);
+
+        --chat--toggle--background: var(--chat--color--primary);
+        --chat--toggle--hover--background: var(--chat--color--primary-shade-50);
+        --chat--toggle--active--background: var(
+          --chat--color--primary--shade-100
+        );
+        --chat--toggle--color: var(--chat--color-white);
+        --chat--toggle--size: 64px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Arial", sans-serif;
+      }
+
+      body {
+        background-color: #fff;
+        color: #222;
+      }
+
+      header {
+        background-color: #e60000;
+        /* rojo claro */
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      header h1 {
+        font-size: 1.6em;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        font-weight: bold;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
+      }
+
+      /* --- SECCIONES --- */
+      section {
+        padding: 50px 20px;
+        max-width: 1000px;
+        margin: auto;
+      }
+
+      .hero {
+        background: url("https://www.claro.com.co/assets/images/home/banner-home.jpg")
+          center/cover no-repeat;
+        color: white;
+        text-align: center;
+        padding: 120px 20px;
+      }
+
+      .hero h2 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+      }
+
+      .hero button {
+        background-color: white;
+        color: #e60000;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .hero button:hover {
+        background-color: #f2f2f2;
+      }
+
+      .services,
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        text-align: center;
+      }
+
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        transition: transform 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h3 {
+        color: #e60000;
+        margin-bottom: 10px;
+      }
+
+      /* --- FORMULARIO --- */
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 400px;
+        margin: auto;
+      }
+
+      input,
+      textarea {
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        width: 100%;
+      }
+
+      button {
+        background-color: #e60000;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #b80000;
+      }
+
+      footer {
+        text-align: center;
+        background-color: #111;
+        color: #fff;
+        padding: 20px;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Claro Colombia</h1>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#planes">Planes</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+      <h2>Conéctate con la red más rápida de Colombia</h2>
+      <p>Telefonía móvil, internet y televisión en un solo lugar</p>
+      <button onclick="mostrarAlerta()">Ver Promociones</button>
+    </section>
+
+    <section id="servicios">
+      <h2 style="text-align: center; margin-bottom: 20px">
+        Nuestros Servicios
+      </h2>
+      <div class="services">
+        <div class="card">
+          <h3>Internet Hogar</h3>
+          <p>Fibra óptica hasta 500 Mbps con instalación gratuita.</p>
+        </div>
+        <div class="card">
+          <h3>Telefonía Móvil</h3>
+          <p>Planes prepago y pospago con la mejor cobertura nacional.</p>
+        </div>
+        <div class="card">
+          <h3>Televisión HD</h3>
+          <p>
+            Disfruta más de 100 canales en alta definición y contenidos
+            exclusivos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes">
+      <h2 style="text-align: center; margin-bottom: 20px">Planes Destacados</h2>
+      <div class="plans">
+        <div class="card">
+          <h3>Plan Móvil 30 GB</h3>
+          <p>Minutos ilimitados + redes sociales sin límite.</p>
+          <strong>$39.900/mes</strong>
+        </div>
+        <div class="card">
+          <h3>Internet 200 Mbps</h3>
+          <p>Velocidad estable con router Wi-Fi incluido.</p>
+          <strong>$79.900/mes</strong>
+        </div>
+        <div class="card">
+          <h3>Triple Play</h3>
+          <p>Internet + TV + Telefonía con descuento por 6 meses.</p>
+          <strong>$119.900/mes</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2 style="text-align: center; margin-bottom: 20px">Contáctanos</h2>
+      <form onsubmit="return enviarFormulario(event)">
+        <input type="text" id="nombre" placeholder="Tu nombre" required />
+        <input type="email" id="correo" placeholder="Tu correo" required />
+        <textarea id="mensaje" placeholder="Tu mensaje" rows="4"></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <footer>&copy; 2025 Claro Colombia — Todos los derechos reservados.</footer>
+
+    <script>
+      function mostrarAlerta() {
+        alert("¡Promociones activas en planes móviles y fibra óptica!");
+      }
+
+      function enviarFormulario(e) {
+        e.preventDefault();
+        const nombre = document.getElementById("nombre").value;
+        const correo = document.getElementById("correo").value;
+        alert(
+          `Gracias, ${nombre}! Tu mensaje fue enviado con éxito a Claro Colombia.`
+        );
+        e.target.reset();
+        return false;
+      }
+    </script>
+
+    <script type="module">
+      import { createChat } from "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
+
+      createChat({
+        webhookUrl:
+          "https://yung-untolled-jingoistically.ngrok-free.dev/webhook/df22fc19-1ee9-43f3-9a0a-fb5695fd6c17/chat",
+        webhookConfig: {
+          method: "POST",
+          headers: {},
+        },
+        target: "#n8n-chat",
+        mode: "window",
+        chatInputKey: "chatInput",
+        chatSessionKey: "sessionId",
+        loadPreviousSession: true,
+        metadata: {},
+        showWelcomeScreen: false,
+        defaultLanguage: "en",
+        initialMessages: [
+          "Hola! 👋",
+          "Mi nombres es Kevin Zambrano y sere tu asistente el dia de hoy en que puedo ayudarte?",
+        ],
+        i18n: {
+          en: {
+            title: "Hola! 👋",
+            subtitle: "Iniciar conversacion 24/7.",
+            footer: "",
+            getStarted: "Nueva conversacion",
+            inputPlaceholder: "Otra tipo de pregunta...",
+          },
+        },
+        enableStreaming: false,
+      });
+    </script>
+  </body>
+</html>
